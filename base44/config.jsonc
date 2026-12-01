@@ -1,0 +1,11 @@
+{
+  "name": "SYWTC Offer and Pricing Agent",
+  "description": "Client-facing virtual offer strategist that names, structures and prices offers using the Speak Your Way To Cash® and Millions From The Stage® methodology.",
+  "visibility": "private",
+  "site": {
+    "installCommand": "npm install",
+    "buildCommand": "npm run build",
+    "serveCommand": "npm run dev",
+    "outputDirectory": "./dist"
+  }
+}

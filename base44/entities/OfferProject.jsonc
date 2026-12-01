@@ -1,0 +1,201 @@
+{
+  "name": "OfferProject",
+  "type": "object",
+  "properties": {
+    "title": {
+      "type": "string",
+      "description": "Working title shown in the client's project list"
+    },
+    "stage": {
+      "type": "string",
+      "enum": [
+        "discovery",
+        "naming",
+        "structure",
+        "pricing",
+        "review",
+        "complete"
+      ],
+      "default": "discovery",
+      "description": "Where the coach is in the offer-design journey"
+    },
+    "business_profile": {
+      "type": "object",
+      "description": "What the client has told the coach about their business",
+      "properties": {
+        "business": {
+          "type": "string"
+        },
+        "what_they_sell": {
+          "type": "string"
+        },
+        "audience": {
+          "type": "string"
+        },
+        "audience_problems": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "desired_outcome": {
+          "type": "string"
+        },
+        "framework": {
+          "type": "string"
+        },
+        "delivery_format": {
+          "type": "string"
+        },
+        "current_price": {
+          "type": "string"
+        },
+        "cost_to_deliver": {
+          "type": "number"
+        },
+        "target_margin": {
+          "type": "number"
+        },
+        "client_result_value": {
+          "type": "string"
+        },
+        "goals": {
+          "type": "string"
+        },
+        "constraints": {
+          "type": "string"
+        },
+        "brand_voice": {
+          "type": "string"
+        }
+      }
+    },
+    "offer": {
+      "type": "object",
+      "description": "The current offer blueprint (Six Elements of a Great Offer)",
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "subtitle": {
+          "type": "string"
+        },
+        "one_liner": {
+          "type": "string"
+        },
+        "positioning_statement": {
+          "type": "string"
+        },
+        "core_promise": {
+          "type": "string"
+        },
+        "target_customer": {
+          "type": "string"
+        },
+        "core_problem": {
+          "type": "string"
+        },
+        "transformation": {
+          "type": "string"
+        },
+        "offer_level": {
+          "type": "string"
+        },
+        "components": {
+          "type": "array",
+          "items": {
+            "type": "object"
+          }
+        },
+        "bonuses": {
+          "type": "array",
+          "items": {
+            "type": "object"
+          }
+        },
+        "milestones": {
+          "type": "array",
+          "items": {
+            "type": "object"
+          }
+        },
+        "pricing": {
+          "type": "object"
+        },
+        "offer_suite": {
+          "type": "array",
+          "items": {
+            "type": "object"
+          }
+        },
+        "messaging": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "risks_and_assumptions": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "name_options": {
+      "type": "array",
+      "description": "Name candidates proposed for the offer and its components",
+      "items": {
+        "type": "object"
+      }
+    },
+    "trademark_checks": {
+      "type": "array",
+      "description": "Preliminary automated trademark search records (not legal clearance)",
+      "items": {
+        "type": "object"
+      }
+    },
+    "messages": {
+      "type": "array",
+      "description": "Conversation transcript between client and coach",
+      "items": {
+        "type": "object"
+      }
+    },
+    "suggested_replies": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "archived": {
+      "type": "boolean",
+      "default": false
+    }
+  },
+  "required": [
+    "title"
+  ],
+  "rls": {
+    "create": true,
+    "read": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "update": {
+      "created_by_id": "{{user.id}}"
+    },
+    "delete": {
+      "created_by_id": "{{user.id}}"
+    }
+  }
+}
